@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor & Arte | Restaurante y Café</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3170/3170733.png" type="image/png">
+    
+    <!-- Google Fonts: Playfair Display (Elegante/Clásica) e Inter (Lectura clara) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        gastro: {
+                            accent: '#d97706', // Ámbar/Dorado
+                            dark: '#1c1917',   // Stone 900 (Casi negro/café oscuro)
+                            light: '#fafaf9',  // Stone 50 (Tiza/Crema)
+                            gray: '#78716c'    // Stone 500 (Textos secundarios)
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fafaf9; /* gastro-light */
+            color: #1c1917; /* gastro-dark */
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Efecto parallax para el Hero */
+        .bg-hero {
+            background-image: linear-gradient(to bottom, rgba(28, 25, 23, 0.7), rgba(28, 25, 23, 0.4)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Ocultar scrollbar pero permitir scroll en carrusel */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Utilidad para truncar texto a 2 lineas */
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;  
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-transparent text-white py-2" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <i class="fas fa-utensils text-gastro-accent text-2xl"></i>
+                    <a href="#" class="font-serif text-2xl font-bold tracking-wide">
+                        L'ARTISAN
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8 font-medium">
+                    <a href="#especialidades" class="hover:text-gastro-accent transition-colors">Menú</a>
+                    <a href="#experiencia" class="hover:text-gastro-accent transition-colors">Experiencia</a>
+                    <a href="#contacto" class="hover:text-gastro-accent transition-colors">Contacto</a>
+                    <button onclick="openModal()" class="bg-gastro-accent text-white px-6 py-2 rounded-md font-medium tracking-wide hover:bg-amber-700 transition-all shadow-md">
+                        Reservar Mesa
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="hover:text-gastro-accent focus:outline-none transition-colors">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white text-gastro-dark border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#especialidades" class="block px-3 py-3 text-base font-medium hover:bg-stone-50 hover:text-gastro-accent rounded-md border-b border-gray-100">Menú</a>
+                <a href="#experiencia" class="block px-3 py-3 text-base font-medium hover:bg-stone-50 hover:text-gastro-accent rounded-md border-b border-gray-100">La Experiencia</a>
+                <a href="#contacto" class="block px-3 py-3 text-base font-medium hover:bg-stone-50 hover:text-gastro-accent rounded-md">Contacto</a>
+                <button onclick="openModal()" class="w-full text-center px-3 py-3 text-base font-bold text-white bg-gastro-dark rounded-md mt-4">
+                    Reservar Mesa
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-hero h-screen flex items-center justify-center">
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10 mt-10">
+            <span class="text-gastro-accent font-serif italic text-xl md:text-2xl mb-4 block">Momentos únicos, sabores inolvidables</span>
+            <h1 class="font-serif text-5xl md:text-7xl text-white font-bold leading-tight mb-6 drop-shadow-lg">
+                Experiencias Culinarias que Despiertan tus Sentidos
+            </h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-200 mb-10 font-light max-w-2xl mx-auto">
+                Ingredientes de primera calidad, café de especialidad y un ambiente diseñado para que te sientas como en casa.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="openModal()" class="bg-gastro-accent text-white px-8 py-4 rounded-md font-medium tracking-wider hover:bg-amber-700 transition-all shadow-lg text-lg">
+                    Reserva tu Mesa
+                </button>
+                <!-- Enlace actualizado para abrir el menú digital -->
+                <a href="#link-a-tu-menu-digital.pdf" target="_blank" class="bg-transparent border border-white text-white px-8 py-4 rounded-md font-medium tracking-wider hover:bg-white hover:text-gastro-dark transition-all text-lg">
+                    Ver Menú Digital
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Banner -->
+    <section class="bg-gastro-dark py-12 border-b-4 border-gastro-accent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-gray-700">
+                <div class="p-4">
+                    <i class="fas fa-mug-hot text-3xl text-gastro-accent mb-4"></i>
+                    <h3 class="font-serif text-xl text-white mb-2">Café de Especialidad</h3>
+                    <p class="text-gray-400 text-sm font-light">Granos seleccionados y tostados a la perfección por nuestros baristas.</p>
+                </div>
+                <div class="p-4 pt-8 md:pt-4">
+                    <i class="fas fa-leaf text-3xl text-gastro-accent mb-4"></i>
+                    <h3 class="font-serif text-xl text-white mb-2">Cocina Fresca</h3>
+                    <p class="text-gray-400 text-sm font-light">Platos elaborados en el momento con ingredientes locales de temporada.</p>
+                </div>
+                <div class="p-4 pt-8 md:pt-4">
+                    <i class="fas fa-wine-glass-empty text-3xl text-gastro-accent mb-4"></i>
+                    <h3 class="font-serif text-xl text-white mb-2">Ambiente Cálido</h3>
+                    <p class="text-gray-400 text-sm font-light">Un espacio diseñado para relajarse, compartir y disfrutar sin prisas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menú Destacado -->
+    <section id="especialidades" class="py-20 bg-gastro-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gastro-accent font-serif italic text-lg">Nuestra cocina</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-gastro-dark mt-2 mb-6">Platos Destacados</h2>
+                <div class="w-16 h-0.5 bg-gastro-accent mx-auto"></div>
+            </div>
+
+            <!-- Contenedor del Carrusel de Menú -->
+            <div class="relative w-full group px-2 md:px-12">
+                <div class="md:hidden text-center text-gastro-gray text-xs mb-4 flex items-center justify-center gap-2">
+                    <i class="fas fa-arrows-alt-h"></i> Deslizá para ver platos
+                </div>
+
+                <button id="btn-prev-menu" class="hidden md:flex absolute left-0 top-1/2 z-10 bg-white text-gastro-dark shadow-[0_4px_15px_rgba(0,0,0,0.1)] w-12 h-12 rounded-full items-center justify-center transition-all hover:bg-gastro-accent hover:text-white transform -translate-y-1/2 opacity-0 group-hover:opacity-100">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 no-scrollbar scroll-smooth" id="carousel-menu">
+                    <!-- Plato 1 -->
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[320px] bg-white rounded-lg overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_4px_25px_rgba(0,0,0,0.1)] transition-shadow">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="img/avocado-toast.png" alt="Avocado Toast" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-gastro-dark">Avocado Toast</h3>
+                                <span class="text-gastro-accent font-medium">$$$</span>
+                            </div>
+                            <p class="text-gastro-gray text-sm line-clamp-2">Pan de masa madre tostado, palta fresca, huevo poché orgánico y mix de semillas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plato 2 -->
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[320px] bg-white rounded-lg overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_4px_25px_rgba(0,0,0,0.1)] transition-shadow">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="img/fetuccini.png" alt="Pasta Artesanal" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-gastro-dark">Fettuccine al Tartufo</h3>
+                                <span class="text-gastro-accent font-medium">$$$</span>
+                            </div>
+                            <p class="text-gastro-gray text-sm line-clamp-2">Pasta artesanal del día, crema de trufas negras y escamas de parmesano.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plato 3 -->
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[320px] bg-white rounded-lg overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_4px_25px_rgba(0,0,0,0.1)] transition-shadow">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop" alt="Burger Gourmet" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-gastro-dark">Burger L'Artisan</h3>
+                                <span class="text-gastro-accent font-medium">$$</span>
+                            </div>
+                            <p class="text-gastro-gray text-sm line-clamp-2">Blend de carne madurada, queso brie, cebolla caramelizada y rúcula fresca.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plato 4 -->
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[320px] bg-white rounded-lg overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_4px_25px_rgba(0,0,0,0.1)] transition-shadow">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?q=80&w=800&auto=format&fit=crop" alt="Cheesecake" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-gastro-dark">NY Cheesecake</h3>
+                                <span class="text-gastro-accent font-medium">$$</span>
+                            </div>
+                            <p class="text-gastro-gray text-sm line-clamp-2">Receta clásica horneada con coulis casero de frutos rojos patagónicos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plato 5 -->
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[320px] bg-white rounded-lg overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_4px_25px_rgba(0,0,0,0.1)] transition-shadow">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=800&auto=format&fit=crop" alt="Café Latte" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-gastro-dark">Latte Art</h3>
+                                <span class="text-gastro-accent font-medium">$</span>
+                            </div>
+                            <p class="text-gastro-gray text-sm line-clamp-2">Doble shot de espresso de especialidad con leche perfectamente texturizada.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-next-menu" class="hidden md:flex absolute right-0 top-1/2 z-10 bg-white text-gastro-dark shadow-[0_4px_15px_rgba(0,0,0,0.1)] w-12 h-12 rounded-full items-center justify-center transition-all hover:bg-gastro-accent hover:text-white transform -translate-y-1/2 opacity-0 group-hover:opacity-100">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="text-center mt-12">
+                <!-- Enlace actualizado para abrir el menú digital completo -->
+                <a href="#link-a-tu-menu-digital.pdf" target="_blank" class="inline-block border-2 border-gastro-dark text-gastro-dark px-8 py-3 rounded-md font-medium hover:bg-gastro-dark hover:text-white transition-colors">
+                    Ver Menú Completo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería / Ambiente -->
+    <section id="experiencia" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 gap-6">
+                <div class="text-center md:text-left">
+                    <span class="text-gastro-accent font-serif italic text-lg">Tu lugar favorito</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-gastro-dark mt-2">La Experiencia</h2>
+                </div>
+                <p class="text-gastro-gray max-w-md text-sm md:text-base text-center md:text-right">
+                    Cuidamos cada detalle arquitectónico y musical para que tu visita sea mucho más que solo ir a comer.
+                </p>
+            </div>
+
+            <!-- Contenedor del Carrusel -->
+            <div class="relative w-full group">
+                <div class="md:hidden text-center text-gastro-gray text-xs mb-4 flex items-center justify-center gap-2">
+                    <i class="fas fa-arrows-alt-h"></i> Deslizá para recorrer
+                </div>
+
+                <button id="btn-prev" class="hidden md:flex absolute -left-5 top-1/2 z-10 bg-white text-gastro-dark shadow-[0_4px_15px_rgba(0,0,0,0.1)] w-12 h-12 rounded-full items-center justify-center transition-all hover:bg-gastro-accent hover:text-white transform -translate-y-1/2 opacity-0 group-hover:opacity-100">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-4 no-scrollbar scroll-smooth" id="carousel">
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[500px] rounded-lg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=1200&auto=format&fit=crop" alt="Interior del Café" class="w-full h-72 md:h-96 object-cover">
+                    </div>
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[500px] rounded-lg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1525610553991-2bede1a236e2?q=80&w=1200&auto=format&fit=crop" alt="Barista preparando café" class="w-full h-72 md:h-96 object-cover">
+                    </div>
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[500px] rounded-lg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" alt="Mesa con cena" class="w-full h-72 md:h-96 object-cover">
+                    </div>
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[500px] rounded-lg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?q=80&w=1200&auto=format&fit=crop" alt="Terraza al aire libre" class="w-full h-72 md:h-96 object-cover">
+                    </div>
+                </div>
+
+                <button id="btn-next" class="hidden md:flex absolute -right-5 top-1/2 z-10 bg-white text-gastro-dark shadow-[0_4px_15px_rgba(0,0,0,0.1)] w-12 h-12 rounded-full items-center justify-center transition-all hover:bg-gastro-accent hover:text-white transform -translate-y-1/2 opacity-0 group-hover:opacity-100">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Trabajá con Nosotros -->
+    <section class="py-32 md:py-40 min-h-[60vh] flex flex-col justify-center bg-gastro-dark text-gastro-light relative overflow-hidden">
+        <!-- Imagen de fondo con opacidad baja -->
+        <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center"></div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <span class="text-gastro-accent font-serif italic text-lg md:text-xl block mb-3">Sumate al equipo</span>
+            <h2 class="font-serif text-4xl md:text-5xl text-white mb-6">Trabajá con Nosotros</h2>
+            <p class="text-gray-400 mb-10 max-w-2xl mx-auto text-lg">
+                Siempre estamos en la búsqueda de personas apasionadas por la gastronomía, el buen servicio y el trabajo en equipo. Escribinos por WhatsApp y envianos tu perfil.
+            </p>
+            <a href="https://wa.me/5491100000000?text=¡Hola!%20Me%20gustaría%20postularme%20para%20trabajar%20con%20ustedes.%20¿Les%20puedo%20enviar%20mi%20CV%20por%20aquí?" target="_blank" class="inline-flex items-center justify-center gap-3 bg-[#25D366] text-white px-8 py-4 rounded-md font-medium tracking-wide hover:bg-[#1ebd5b] transition-colors shadow-lg text-lg">
+                <i class="fab fa-whatsapp text-2xl"></i> Enviar CV por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer / Ubicación -->
+    <footer id="contacto" class="bg-gastro-dark text-gastro-light pt-16 pb-8 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12 text-center md:text-left">
+                <div class="flex flex-col items-center md:items-start">
+                    <div class="flex items-center gap-2 mb-6">
+                        <i class="fas fa-utensils text-gastro-accent text-xl"></i>
+                        <span class="font-serif text-2xl font-bold tracking-wide">L'ARTISAN</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6 max-w-sm">Creando momentos inolvidables a través de la comida real, el café de especialidad y la buena compañía.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-gastro-accent transition-all" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <!-- Botón de Google Maps con link dinámico -->
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Bulevar+Gastronomico+567,+Ciudad" target="_blank" class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#4285F4] transition-all" title="Cómo llegar"><i class="fas fa-map-marker-alt"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-xl mb-6">Encontranos</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li class="flex items-start justify-center md:justify-start"><i class="fas fa-map-marker-alt mt-1 mr-3 text-gastro-accent"></i> <span class="text-left">Bv. Gastronómico 567,<br>Polo Gourmet, Ciudad</span></li>
+                        <li class="flex items-center justify-center md:justify-start"><i class="fas fa-phone mr-3 text-gastro-accent"></i> +54 9 11 1234-5678</li>
+                        <li class="flex items-center justify-center md:justify-start"><i class="fas fa-envelope mr-3 text-gastro-accent"></i> hola@lartisan.com</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-xl mb-6">Horarios de Atención</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm max-w-[260px] mx-auto md:mx-0">
+                        <li class="flex justify-between border-b border-stone-800 pb-2">
+                            <span>Lunes a Miércoles</span> <span>08:00 - 20:00</span>
+                        </li>
+                        <li class="flex justify-between border-b border-stone-800 pb-2 pt-1">
+                            <span>Jueves a Sábados</span> <span class="text-white">08:00 - 00:00</span>
+                        </li>
+                        <li class="flex justify-between pt-1">
+                            <span>Domingos</span> <span class="text-gastro-accent">Brunch: 10:00 - 16:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center border-t border-stone-800 pt-8 text-stone-500 text-xs flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2026 L'Artisan. Todos los derechos reservados.</p>
+                <p class="mt-2 md:mt-0">Diseño web por <a href="#" class="text-gastro-accent hover:underline">Guido Scotti</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón de WhatsApp Flotante -->
+    <a href="https://wa.me/5491100000000?text=Hola,%20estoy%20en%20la%20página%20y%20tengo%20una%20consulta" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-[0_4px_14px_rgba(37,211,102,0.4)] hover:scale-110 hover:bg-[#1ebd5b] transition-all z-50">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Modal de Reserva -->
+    <div id="reserva-modal" class="fixed inset-0 bg-gastro-dark/80 z-[100] hidden flex items-center justify-center opacity-0 transition-opacity duration-300 backdrop-blur-sm">
+        <div class="bg-white rounded-lg w-full max-w-md mx-4 overflow-hidden transform scale-95 transition-transform duration-300 shadow-2xl" id="modal-content">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="font-serif text-2xl text-gastro-dark font-bold">Reservar Mesa</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gastro-dark transition-colors">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <p class="text-gastro-gray text-sm mb-6">Asegurá tu lugar. Completá los datos y te confirmaremos la disponibilidad por WhatsApp al instante.</p>
+                
+                <form onsubmit="enviarReserva(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gastro-gray uppercase mb-1">Tu Nombre</label>
+                        <input type="text" id="res-nombre" required class="w-full bg-stone-50 border border-gray-200 rounded-md px-4 py-2.5 text-gastro-dark focus:outline-none focus:border-gastro-accent focus:ring-1 focus:ring-gastro-accent transition-colors" placeholder="Ej. Sofía Gómez">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gastro-gray uppercase mb-1">Fecha</label>
+                            <input type="date" id="res-fecha" required class="w-full bg-stone-50 border border-gray-200 rounded-md px-4 py-2.5 text-gastro-dark focus:outline-none focus:border-gastro-accent focus:ring-1 focus:ring-gastro-accent transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gastro-gray uppercase mb-1">Hora</label>
+                            <input type="time" id="res-hora" required class="w-full bg-stone-50 border border-gray-200 rounded-md px-4 py-2.5 text-gastro-dark focus:outline-none focus:border-gastro-accent focus:ring-1 focus:ring-gastro-accent transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gastro-gray uppercase mb-1">Cantidad de Personas</label>
+                        <select id="res-personas" class="w-full bg-stone-50 border border-gray-200 rounded-md px-4 py-2.5 text-gastro-dark focus:outline-none focus:border-gastro-accent focus:ring-1 focus:ring-gastro-accent transition-colors">
+                            <option value="1 a 2">1 a 2 personas</option>
+                            <option value="3 a 4">3 a 4 personas</option>
+                            <option value="5 a 6">5 a 6 personas</option>
+                            <option value="Más de 6">Más de 6 (Reserva de grupo)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gastro-dark text-white font-medium tracking-wide py-3.5 rounded-md mt-6 hover:bg-black transition-colors shadow-md">
+                        Solicitar Reserva
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js" defer></script>
+</body>
+</html>
